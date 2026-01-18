@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EUFORIJA Shisha Bar</title>
+  <meta name="description" content="EUFORIJA – Premium Shisha Bar. Hochwertige Shishas, exklusive Drinks und Lounge-Atmosphäre." />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #c9a24d;
+      --black: #0b0b0b;
+      --dark: #111;
+      --text: #e6e6e6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Montserrat', sans-serif; background: var(--black); color: var(--text); line-height: 1.6; }
+    header { height: 100vh; background: radial-gradient(circle at top, #1c1c1c, #000); display: flex; align-items: center; justify-content: center; text-align: center; padding: 2rem; }
+    header img { width: 180px; margin-bottom: 1.5rem; }
+    header h1 { font-family: 'Cinzel', serif; font-size: 3.5rem; color: var(--gold); letter-spacing: 0.2em; }
+    header p { margin-top: 1rem; font-size: 1.2rem; color: #ccc; }
+    section { padding: 5rem 8%; }
+    h2 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 2.5rem; margin-bottom: 1.5rem; text-align: center; }
+    .about, .features, .contact { max-width: 1100px; margin: auto; }
+    .about p { text-align: center; font-size: 1.1rem; color: #ddd; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 3rem; }
+    .feature { background: var(--dark); padding: 2rem; border: 1px solid rgba(201,162,77,0.3); border-radius: 12px; text-align: center; }
+    .feature h3 { color: var(--gold); margin-bottom: 0.5rem; font-family: 'Cinzel', serif; }
+    .cta { text-align: center; background: linear-gradient(180deg, #111, #000); }
+    .cta a { display: inline-block; margin-top: 2rem; padding: 0.8rem 2.5rem; border: 2px solid var(--gold); color: var(--gold); text-decoration: none; font-weight: 500; letter-spacing: 0.1em; transition: 0.3s; }
+    .cta a:hover { background: var(--gold); color: #000; }
+    .contact p { text-align: center; margin-bottom: 0.5rem; }
+    footer { background: #000; text-align: center; padding: 2rem; font-size: 0.9rem; color: #777; }
+
+    /* Age Gate */
+    #age-gate { position: fixed; inset: 0; background: #000; color: #fff; display: flex; align-items: center; justify-content: center; z-index: 9999; text-align: center; }
+    #age-gate div { border: 1px solid var(--gold); padding: 3rem; max-width: 400px; }
+    #age-gate button { margin-top: 1.5rem; padding: 0.7rem 2rem; background: var(--gold); border: none; font-weight: bold; cursor: pointer; }
+
+    /* Language Switch */
+    .lang { position: fixed; top: 20px; right: 20px; z-index: 10000; }
+    .lang button { background: none; border: 1px solid var(--gold); color: var(--gold); padding: 0.4rem 0.8rem; margin-left: 0.3rem; cursor: pointer; }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 2.5rem; }
+      h2 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Age Gate -->
+<div id="age-gate">
+  <div>
+    <h2>18+</h2>
+    <p>Diese Website ist nur für Personen ab 18 Jahren.</p>
+    <button onclick="enterSite()">Ich bin 18 oder älter</button>
+  </div>
+</div>
+
+<!-- Language Switch -->
+<div class="lang">
+  <button onclick="setLang('de')">DE</button>
+  <button onclick="setLang('en')">EN</button>
+</div>
+
+<header>
+  <div>
+    <img src="logo.png" alt="EUFORIJA Logo">
+    <h1>EUFORIJA</h1>
+    <p data-de="Premium Shisha Lounge · Drinks · Atmosphäre" data-en="Premium Hookah Lounge · Drinks · Atmosphere"></p>
+  </div>
+</header>
+
+<section class="about">
+  <h2 data-de="Über uns" data-en="About Us"></h2>
+  <p data-de="Willkommen bei EUFORIJA – deiner exklusiven Shisha Bar." data-en="Welcome to EUFORIJA – your exclusive hookah lounge."></p>
+</section>
+
+<section>
+  <h2 data-de="Was uns auszeichnet" data-en="What Makes Us Special"></h2>
+  <div class="features">
+    <div class="feature"><h3 data-de="Premium Shishas" data-en="Premium Hookahs"></h3></div>
+    <div class="feature"><h3 data-de="Exklusive Drinks" data-en="Exclusive Drinks"></h3></div>
+    <div class="feature"><h3 data-de="Elegante Lounge" data-en="Elegant Lounge"></h3></div>
+    <div class="feature"><h3 data-de="Entspannte Vibes" data-en="Relaxed Vibes"></h3></div>
+  </div>
+</section>
+
+<section class="contact">
+  <h2 data-de="Öffnungszeiten" data-en="Opening Hours"></h2>
+  <p>Mo – Do: 19:00 – 01:00</p>
+  <p>Fr – So: 19:00 – 03:00</p>
+</section>
+
+<footer>
+  <p>© 2026 EUFORIJA Shisha Bar</p>
+</footer>
+
+<script>
+  function enterSite() {
+    document.getElementById('age-gate').style.display = 'none';
+    localStorage.setItem('ageVerified', 'true');
+  }
+  if (localStorage.getItem('ageVerified')) {
+    document.getElementById('age-gate').style.display = 'none';
+  }
+
+  function setLang(lang) {
+    document.querySelectorAll('[data-de]').forEach(el => {
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+  }
+  setLang('de');
+</script>
+
+</body>
+</html>
